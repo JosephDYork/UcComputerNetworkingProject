@@ -18,8 +18,7 @@ class Packet:
         return HEADER.pack(self.src_port, self.dst_port, self.seq, len(self.payload)) + self.payload
 
     def encode(self, checksum: Checksum) -> bytes:
-        body = self.body()
-        return body + checksum.to_bytes(checksum.compute(body))
+        return self.body() + checksum.to_bytes(checksum.compute(self.body()))
 
     @staticmethod
     def check(frame: bytes, checksum: Checksum) -> bool:

@@ -6,5 +6,17 @@ readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
 [project.scripts]
 packetsim = "packetsim.main:main"
+
+[dependency-groups]
+plots = [
+    "matplotlib>=3.10.9",
+]

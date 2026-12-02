@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 
 class Checksum(ABC):
     name: str
-    width: int  # checksum size bytes
+    width: int
 
     @abstractmethod
     def compute(self, data: bytes) -> int: ...

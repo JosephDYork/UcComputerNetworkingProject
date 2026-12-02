@@ -51,11 +51,10 @@ class CollisionResult:
 
 
 def collision_test(checksum: Checksum, payload_size: int, samples: int = 50_000, seed: int = 0) -> CollisionResult:
-    rng = random.Random(seed)
     counts: dict[int, int] = {}
-    collisions = 0
+    rng, collisions = random.Random(seed), 0
 
-    for seq in range(samples):  # unique seq numbers, so every packet is distinct
+    for seq in range(samples):
         body = Packet(rng.randrange(65536), rng.randrange(65536), seq, rng.randbytes(payload_size)).body()
         value = checksum.compute(body)
         collisions += counts.get(value, 0)
