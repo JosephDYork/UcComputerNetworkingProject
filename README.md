@@ -6,6 +6,8 @@ Builds random packets (a 10-byte header + a payload + a checksum)
 2. Counts how many corrupted packets each checksum fails to catch. 
 3. Covers the Internet Checksum, Fletcher-16, Adler-32 and CRC-32.
 
+### For running the figures
+
 1. uv run packetsim --figures results -n 20000   # regenerate the data
 2. uv run --group plots python make_figures.py   # draw figures/fig1-fig5
 
